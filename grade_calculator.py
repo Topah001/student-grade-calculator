@@ -36,13 +36,13 @@ def calculate_report(subjects: list[tuple[str, float, float]]) -> dict:
             raise ValueError("maximum marks must be greater than zero")
         if marks < 0 or marks > maximum:
             raise ValueError(f"marks for {name} must be between 0 and {maximum:g}")
-        percentage = marks / maximum * 100
+        percentage = round(marks / maximum * 100, 9)
         results.append({"name": name.strip(), "marks": marks, "maximum": maximum,
                         "percentage": percentage, "grade": letter_grade(percentage)})
         total_earned += marks
         total_possible += maximum
 
-    overall_percentage = total_earned / total_possible * 100
+    overall_percentage = round(total_earned / total_possible * 100, 9)
     return {
         "subjects": results,
         "average_marks": sum(item["marks"] for item in results) / len(results),

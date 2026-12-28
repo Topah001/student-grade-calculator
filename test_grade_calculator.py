@@ -26,6 +26,11 @@ class GradeCalculatorTests(unittest.TestCase):
             with self.subTest(value=value), self.assertRaises(ValueError):
                 letter_grade(value)
 
+    def test_decimal_marks_exactly_on_a_boundary_get_the_higher_grade(self):
+        report = calculate_report([("Math", 8.1, 9)])
+        self.assertEqual(report["subjects"][0]["grade"], "A")
+        self.assertEqual(report["overall_grade"], "A")
+
 
 if __name__ == "__main__":
     unittest.main()
